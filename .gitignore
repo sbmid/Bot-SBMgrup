@@ -1,0 +1,54 @@
+# Dependencies
+node_modules/
+
+# Session data (berisi credential WhatsApp)
+session/
+
+# Data folder - ignore files but keep folder
+data/*
+!data/.gitkeep
+
+# Temporary files
+temp/
+
+# Logs
+logs/
+*.log
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Config with sensitive data
+config/config.json
+
+# Documentation (development notes)
+/*.md
+!README.md
+
+# Test files
+test-*.js
+test-*.html
+convert-to-esm.js
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Package lock (managed by npm)
+package-lock.json
+
+# Installation scripts (commented - uncomment if needed)
+# install.bat
+# install.ps1
+
+# Test files (commented - uncomment if needed)
+# *.test.js
+# *.spec.js
