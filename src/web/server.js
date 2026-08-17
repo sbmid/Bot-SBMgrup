@@ -1,8 +1,10 @@
 import express from 'express';
+import cookieParser from 'cookie-parser';
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
 import * as logger from '../utils/logger.js';
+import { isAuthenticated, login, logout, checkAuth } from './auth.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -18,19 +20,38 @@ class WebDashboard {
   }
   
   setupMiddleware() {
+    this.app.use(cookieParser());
     this.app.use(express.json({ limit: '10mb' }));
     this.app.use(express.urlencoded({ extended: true, limit: '10mb' }));
     this.app.use(express.static(path.join(__dirname, 'public')));
   }
   
   setupRoutes() {
-    // Serve React app
-    this.app.get('/', (req, res) => {
+    // ==========================================
+    // PUBLIC ROUTES (No Auth Required)
+    // ==========================================
+    
+    // Login page
+    this.app.get('/login', (req, res) => {
+      res.sendFile(path.join(__dirname, 'public', 'login.html'));
+    });
+    
+    // Auth API endpoints
+    this.app.post('/api/auth/login', login);
+    this.app.post('/api/auth/logout', logout);
+    this.app.get('/api/auth/check', checkAuth);
+    
+    // ==========================================
+    // PROTECTED ROUTES (Auth Required)
+    // ==========================================
+    
+    // Serve React app (protected)
+    this.app.get('/', isAuthenticated, (req, res) => {
       res.sendFile(path.join(__dirname, 'public', 'index.html'));
     });
     
-    // API: Bot status
-    this.app.get('/api/status', async (req, res) => {
+    // API: Bot status (protected)
+    this.app.get('/api/status', isAuthenticated, async (req, res) => {
       try {
         // Import session manager
         const sessionManagerModule = await import('../core/session-manager.js');
