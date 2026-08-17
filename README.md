@@ -107,12 +107,16 @@ wm <pack>|<author> - Add watermark to sticker
 
 ### Owner
 ```
+.update             - Auto-update from GitHub
+.update --install   - Update + install dependencies
 .testbutton <type>  - Test button types (pix, quick, url, etc)
 .testbutton all     - Test all 15 button types
 .diagnostic         - Check baileys features
 .reload             - Reload commands
-.clear              - Clear chat history
+.restart            - Restart bot
+.clear              - Clear temp files
 .respond <on/off>   - Toggle auto-reply
+.eval <code>        - Execute JavaScript (dangerous!)
 ```
 
 See [docs/COMMANDS.md](docs/COMMANDS.md) for complete list.

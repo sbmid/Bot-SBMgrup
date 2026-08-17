@@ -1,11 +1,11 @@
-const { clearAllTemp } = require('../../../utils/cleanup');
-const logger = require('../../../utils/logger');
+import { clearAllTemp } from '../../../utils/cleanup.js';
+import logger from '../../../utils/logger.js';
 
 /**
  * Clear Command (Owner Only)
  * Bersihkan semua file temporary
  */
-module.exports = {
+export default {
   name: 'clear',
   aliases: ['cleanup', 'clean'],
   category: 'owner',

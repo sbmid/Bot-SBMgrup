@@ -1,11 +1,11 @@
-const { setBotResponding, isBotResponding } = require('../../../core/command-router');
-const logger = require('../../../utils/logger');
+import { setBotResponding, isBotResponding } from '../../../core/command-router.js';
+import logger from '../../../utils/logger.js';
 
 /**
  * Respond On/Off Command (Owner Only)
  * Kontrol respons bot - matikan/nyalakan
  */
-module.exports = {
+export default {
   name: 'respond',
   aliases: ['resp', 'response'],
   category: 'owner',
